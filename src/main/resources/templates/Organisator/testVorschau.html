@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>testVorschau</title>
+</head>
+<body>
+
+<!--Hier implementierung anzeige der tests, heißt th:each für freitext aufgaben, dann th:each für mc aufgaben -->
+<!--für jedes test aus WochenTest-->
+<div th:object="${aufgabe}" th:each="aufgabe : ${aufgaben} ">
+
+    <div th:if="*{testArt}">
+        <h3>Multiple Choice</h3>
+        <p th:text="*{titel}"> </p>
+        <p th:text="*{maxPunkte}"> </p>
+
+        <!-- Hier dann die MC Frage wiedergeben-->
+    </div>
+
+    <div th:if="*{!testArt}">
+        <h3>Freitext</h3>
+        <p th:text="*{titel}"> </p>
+        <p th:text="*{maxPunkte}"> </p>
+        <label for="eingabe"></label>
+        <input  type="text" id="eingabe" name="drop">
+        <!-- Hier dann die Freitext Frage wiedergeben etc-->
+    </div>
+
+
+
+</div>
+
+</body>
+</html>

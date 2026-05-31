@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="../../static/css/bootstrap.min.css"
+          th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top mb-5 ">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">ExamByte – Organisator</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/CreateTest">Test erstellen / bearbeiten</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Aufgabenliste">Testvorschau</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Organisator/Ergebnisstandseite">Ergebnisse &amp; Bewertung</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Korrekturstandseite">Korrekturstatus</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Freitextantworten">Freitextantworten</a>
+                </li>
+            </ul>
+            <span class="navbar-text">
+          <!-- Organisator:in Name Dynamisch ersetzen -->
+        </span>
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="container mt-5">
+    <h1 class="mt-4 mb-4">Aufgabe hinzufügen</h1>
+    <form th:action="@{/Organisator/Aufgabenliste/Text}" method="post" th:object="${neueAufgabe}">
+        <input type="hidden" name="testId" th:value="${test.id}" />
+
+        <div class="question-box">
+            <h5>Neue Aufgabe</h5>
+
+            <div class="mb-3">
+                <label for="titel" class="form-label">Titel der Frage</label>
+                <textarea class="form-control" id="titel" th:field="*{titel}" rows="1" placeholder="Titel eingeben"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="beschreibung" class="form-label">Fragestellung (HTML erlaubt)</label>
+                <textarea class="form-control" id="beschreibung" th:field="*{beschreibung}" rows="2" placeholder="Fragestellung eingeben"></textarea>
+            </div>
+
+            <!--<div class="mb-3">
+                <label for="testArt" class="form-label">Fragetyp</label>
+                <select class="form-select" id="testArt" th:field="*{testArt}">
+                    <option value="true">Multiple-Choice</option>
+                    <option value="false">Freitext</option>
+                </select>
+            </div> -->
+
+            <div class="mb-3">
+                <label for="maxPunkte" class="form-label">Maximale Punktzahl</label>
+                <input type="number" step="1"  class="form-control" id="maxPunkte" th:field="*{maxPunkte}" placeholder="z. B. 2"  />
+            </div>
+
+            <div class="mb-3">
+                <label for="erklaerung" class="form-label">Erklärung der Lösung</label>
+                <textarea class="form-control" id="erklaerung" th:field="*{erklaerung}" rows="2" placeholder="Erklärung eingeben"></textarea>
+            </div>
+
+
+
+
+        </div>
+
+        <button type="submit" name="addTask" value="true" class="btn btn-secondary">Aufgabe hinzufügen</button>
+
+    </form>
+</div>
+
+
+
+
+</body>
+</html>

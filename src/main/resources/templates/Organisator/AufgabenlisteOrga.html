@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CreateTest</title>
+    <link rel="stylesheet" href="../../static/css/bootstrap.min.css"
+          th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top mb-5">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">ExamByte – Organisator</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/CreateTest">Test erstellen / bearbeiten</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Aufgabenliste">Testvorschau</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Organisator/Ergebnisstandseite">Ergebnisse &amp; Bewertung</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Korrekturstandseite">Korrekturstatus</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Freitextantworten">Freitextantworten</a>
+                </li>
+            </ul>
+            <span class="navbar-text">
+          <!-- Organisator:in Name Dynamisch ersetzen -->
+        </span>
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="container">
+    <h1 class="mt-5 mb-4">Alle verfügbaren Tests</h1>
+    <table class="table table-striped mt-3">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Startzeit</th>
+            <th>Endzeit</th>
+            <th>Veröffentlichung</th>
+            <th>Max. Punkte</th>
+        </tr>
+        </thead>
+        <tbody>
+
+        <div th:each="test : ${tests}">
+            <tr>
+                <td th:text="${test.id}"></td>
+                <td>
+                    <a th:href="@{/Organisator/AufgabenlisteOrga/{testid}(testid=${test.id})}" data-bs-toggle="collapse" th:attr="data-bs-target='#test'+${test.id}" th:text="${test.testName}"></a>
+                </td>
+                <td th:text="${test.startZeit}"></td>
+                <td th:text="${test.endZeit}"></td>
+                <td th:text="${test.veroeffentlichung}"></td>
+                <td th:text="${test.getMaxPunkteTest()}"></td>
+                <td>
+                    <form th:action="@{/Organisator/Aufgabenliste/Mc}" method="get">
+                        <input type="hidden" name="testId" th:value="${test.id}" />
+                        <button type="submit"  name="addTaskMc" value="true" class="btn btn-secondary">MC hinzufügen</button>
+                    </form>
+                </td>
+                <td>
+                    <form th:action="@{/Organisator/Aufgabenliste/Text}" method="get">
+                        <input type="hidden" name="testId" th:value="${test.id}" />
+                        <button type="submit" name="addTaskText" value="true" class="btn btn-secondary">Freitext hinzufügen</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="6">
+                    <strong>Aufgaben:</strong>
+                    <ul>
+                        <li th:each="aufgabe : ${test.aufgaben}" th:text="${aufgabe.titel}">schwanz</li>
+                    </ul>
+                </td>
+            </tr>
+        </div>
+
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

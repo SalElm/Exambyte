@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CreateTest</title>
+    <link rel="stylesheet" href="../../static/css/bootstrap.min.css"
+          th:href="@{/css/bootstrap.min.css}">
+</head>
+<body>
+
+<!-- Über ein thymeleaf each ist eine verschachtelte Form möglich!-->
+<!-- Oder über Button neuen post-request der ein erweitertes Form anfragt, Button entscheidet ob Mc oder Freitext Aufgabe und lädt ein neues Form-->
+<h1>Test erstellen</h1>
+<p>Idee: Über ein Form(Formular) soll ein Test erstellt werden, indem alles "ausgewählt" werden kann, dieses soll dann ein Test Objekt erstellen und ein post req auslösen</p>
+
+<form id="Testform">
+
+</form>
+<!-- Navigation -->
+<nav class="na vbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">ExamByte – Organisator</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/CreateTest">Test erstellen / bearbeiten</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Aufgabenliste">Testvorschau</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Organisator/Ergebnisstandseite">Ergebnisse &amp; Bewertung</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Korrekturstandseite">Korrekturstatus</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Freitextantworten">Freitextantworten</a>
+                </li>
+            </ul>
+            <span class="navbar-text">
+          <!-- Organisator:in Name Dynamisch ersetzen -->
+        </span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hauptinhalt -->
+<div class="container">
+    <h1 class="mt-4 mb-4">Test erstellen / bearbeiten</h1>
+    <!-- Formular für Test-Details -->
+    <form th:action="@{/Organisator/CreateTest}" method="post">
+        <div class="mb-3">
+            <label for="testName" class="form-label">Test-Titel</label>
+            <input type="text" class="form-control" id="testName" name="testName" placeholder="Titel des Tests eingeben" th:value="${test.testName}" />
+        </div>
+        <div class="mb-3">
+            <label for="startZeit" class="form-label">Startzeitpunkt</label>
+            <input type="datetime-local" class="form-control" id="startZeit" name="startZeit" th:value="${test.startZeit}" />
+        </div>
+        <div class="mb-3">
+            <label for="endZeit" class="form-label">Endzeitpunkt</label>
+            <input type="datetime-local" class="form-control" id="endZeit" name="endZeit" th:value="${test.endZeit}" />
+        </div>
+        <div class="mb-3">
+            <label for="veroeffentlichung" class="form-label">Ergebnis-Veröffentlichungszeitpunkt</label>
+            <input type="datetime-local" class="form-control" id="veroeffentlichung" name="veroeffentlichung" th:value="${test.veroeffentlichung}" />
+        </div>
+        <hr />
+        <!-- Button zum Absenden des Formulars -->
+        <button type="submit" class="btn btn-success">Test speichern</button>
+    </form>
+</div>
+
+
+</body>
+</html>

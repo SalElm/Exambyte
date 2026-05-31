@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" href="../../static/css/bootstrap.min.css" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="bg-light">
+<div class="container mt-5 text-center">
+    <h1 class="mb-4">Willkommen, <span th:text="${name}">Student</span></h1>
+    <div class="d-grid gap-3 col-6 mx-auto">
+        <a th:href="@{/Student/AlleTests}" class="btn btn-primary">Alle Tests anzeigen</a>
+        <a th:href="@{/korrigierteTests}" class="btn btn-success">Korrigierte Tests anzeigen</a>
+        <a th:href="@{/TestsInBearbeitung}" class="btn btn-warning">Tests in Bearbeitung anzeigen</a>
+    </div>
+</div>
+</body>
+</html>

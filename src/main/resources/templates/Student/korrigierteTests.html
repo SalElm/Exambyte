@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test abgesendet</title>
+</head>
+<body>
+
+<h1> Hier finden Sie die Tests, die Sie nicht mehr bearbeiten können bzw. abgeschickt haben zur Korrektur</h1>
+<p> Multiple Choice Tests werden in der Regel automatisch korrigiert, für die Freitext Korrekturen müssen Sie bis zu eine Woche warten aber Sie können die Punkte zu den Bereits korrigierten Aufgaben bereits einsehen.</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Test</th>
+        <th>Punktzahl</th>
+        <th>Prozent (%)</th>
+        <th>Bestanden</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="woche : ${tests}"></tr>
+    <td th:text="${test.id}"></td>
+    <td th:text="${test.testName}"></td>
+    <td th:text="${test.erreichtePunkte}"></td>
+    <td th:text="${(test.erreichtePunkte / test.maxPunkteTest) * 100}"></td>
+    <td th:text="${test.istBestanden() ? 'Ja' : 'Nein'}"></td>
+    </tbody>
+</table>
+</body>
+</html>

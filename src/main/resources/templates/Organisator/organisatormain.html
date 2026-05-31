@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>organisatormain</title>
+    <link rel="stylesheet" th:href="@{css/bootstrap.min.css}">
+
+</head>
+<body>
+<!--
+<h1> Organisator Main Test V1 </h1>
+<a href="/Organisator/Aufgabenliste"> Aufgabenliste </a>
+<br /><br />
+<a href ="/Organisator/CreateTest"> CreateTest </a>
+<br /><br />
+<a href ="/Organisator/Ergebnisstandseite"> Ergebnisstandseite  </a>
+<br /><br />
+<a href ="/Organisator/Korrekturstandseite"> Korrekturstandseite </a>
+<br /><br />
+<a href ="/Organisator/Freitextantworten">Freitextantwortenseite</a> -->
+<!-- Navigation -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">ExamByte – Organisator</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/CreateTest">Test erstellen / bearbeiten</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Aufgabenliste">Testvorschau</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Organisator/Ergebnisstandseite">Ergebnisse &amp; Bewertung</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Korrekturstandseite">Korrekturstatus</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/Organisator/Freitextantworten">Freitextantworten</a>
+                </li>
+            </ul>
+            <span class="navbar-text">
+          <!-- Organisator:in Name Dynamisch ersetzen -->
+        </span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hauptinhalt -->
+<div class="container">
+    <h1 class="mb-4">Dashboard</h1>
+    <div class="row">
+        <!-- Box 1: Testverwaltung -->
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">Testverwaltung</div>
+                <div class="card-body">
+                    <p>Erstelle, bearbeite und verwalte Tests.</p>
+                    <a href="/Organisator/CreateTest" class="btn btn-primary">Test erstellen / bearbeiten</a>
+                </div>
+            </div>
+        </div>
+        <!-- Box 2: Testvorschau -->
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">Testvorschau</div>
+                <div class="card-body">
+                    <p>Sieh dir den Test in der Vorschau an, wie Studierende ihn sehen.</p>
+                    <a href="/Organisator/Aufgabenliste" class="btn btn-primary">Testvorschau anzeigen</a>
+                </div>
+            </div>
+        </div>
+        <!-- Box 3: Bewertung & Ergebnisse -->
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-header">Ergebnisse &amp; Bewertung</div>
+                <div class="card-body">
+                    <p>Manuelle Korrektur, Punkteanpassung und Übersicht der Testergebnisse.</p>
+                    <a href="/Organisator/Ergebnisstandseite" class="btn btn-primary">Ergebnisse einsehen</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <!-- Box 4: Korrekturstatus -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">Korrekturstatus</div>
+                <div class="card-body">
+                    <p>Überblick über noch nicht korrigierte Freitextaufgaben.</p>
+                    <a href="/Organisator/Korrekturstandseite" class="btn btn-warning">Korrekturstatus anzeigen</a>
+                </div>
+            </div>
+        </div>
+        <!-- Box 5: Freitextantworten Übersicht -->
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">Freitextantworten</div>
+                <div class="card-body">
+                    <p>Sortierte Übersicht aller Freitextantworten zur Identifikation von Ähnlichkeiten.</p>
+                    <a href="/Organisator/Freitextantworten" class="btn btn-info">Antworten anzeigen</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CSV Export Button -->
+    <div class="text-end">
+        <a href="export_csv" class="btn btn-success">Ergebnisse als CSV exportieren</a>
+    </div>
+</div>
+
+
+
+</body>
+</html>
